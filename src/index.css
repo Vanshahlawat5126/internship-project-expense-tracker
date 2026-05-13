@@ -1,0 +1,57 @@
+/* 1. Global Reset */
+/* This removes default browser margins and makes sizing predictable */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Base Page Styles */
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  /* Using a clean, modern font stack */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Setting the base background color and text color */
+  background-color: #f8fafc; 
+  color: #1e293b;
+  
+  /* Ensuring content doesn't touch the very edge on mobile */
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* 3. Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+/* 4. Link & Interaction Defaults */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit; /* Prevents form elements from using "Arial" */
+}
+
+/* 5. Utility class for hiding things accessibly */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

@@ -1,0 +1,218 @@
+/* 1. Design System & Variables */
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #2d3a4a;
+  --muted: #5f6b7c;
+  --border: #d8dde6;
+  --primary: #2563eb;
+  --primary-strong: #1f4db5;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* 2. Global Resets */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* 3. Layout Container */
+.App {
+  max-width: 1000px; /* Perfect for 1600px screens to prevent stretching too wide */
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.App h1 {
+  text-align: center;
+  margin: 20px 0;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.summaryPanel,
+.expenseList,
+.expenseForm,
+.currencySelector {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(19, 50, 93, 0.08);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* 5. Summary Panel (Grid for dashboard feel) */
+.summaryPanel h3 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+.summaryPanel .category {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.summaryPanel .category:last-child {
+  border-bottom: none;
+}
+
+.category-name {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.category-amount {
+  font-family: 'Courier New', Courier, monospace; /* Monospaced numbers look cleaner */
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* 6. Form Styling */
+.expenseForm div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.expenseForm input, .expenseForm select {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.expenseForm input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.expenseForm button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.expenseForm button:hover {
+  background-color: var(--primary-strong);
+}
+
+/* 7. Expense List */
+.expenseList ol {
+  padding: 0;
+  list-style: none;
+}
+
+.expenseList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.expenseList button {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* 8. RESPONSIVENESS */
+
+/* Mobile View (414px x 749px) */
+@media (max-width: 414px) {
+  .App {
+    padding: 15px;
+  }
+  
+  .summaryPanel, .expenseList, .expenseForm {
+    padding: 16px;
+  }
+
+  .expenseForm button {
+    width: 100%; /* Easy to tap on mobile */
+  }
+}
+
+/* Desktop View (1600px x 900px) */
+@media (min-width: 1024px) {
+  /* On large screens, we can put the form and summary side-by-side */
+  .App {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    grid-template-areas: 
+      "header header"
+      "converter list"
+      "form list"
+      "summary list";
+    align-items: start;
+  }
+
+  .App h1 { grid-area: header; }
+  .currencySelector { grid-area: converter; }
+  .expenseForm { grid-area: form; }
+  .summaryPanel { grid-area: summary; }
+  .expenseList { grid-area: list; }
+}
+
+
+.asterik {
+  color: red;
+  font-weight: bold;
+  margin-right: 2px;
+  font-size: 1.2em;
+  line-height: 0;
+  vertical-align: middle;
+  font-family: 'Arial', sans-serif;
+}
+
+.formFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+.formFields label {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.totalExpenditure {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.currencySelector select {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-right: 10px;
+  width: 220px;
+}
